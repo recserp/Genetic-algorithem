@@ -8,7 +8,7 @@
 
 const std::string pool = "AaBbCcDdEeFfGgHhIiJjKkLlMm NnOoPpQqRrSsTtUuVvWwXxYyZz";
 
-const std::string name = "prince fail ho gya";
+const std::string name = "my name is Ozuss";
 std::vector<double>normalised_fit;
 std::vector <double> all_fit_score;
 std::vector <std::string> random;

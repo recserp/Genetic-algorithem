@@ -3,17 +3,20 @@
 #include <random>
 #include <string>
 #include <utility>
-#include <algorithm>
 #include <iterator>
+#include <algorithm>
+
+// if it doesn't work try windows or idk 
+
 
 const std::string pool = "AaBbCcDdEeFfGgHhIiJjKkLlMm NnOoPpQqRrSsTtUuVvWwXxYyZz";
 
-const std::string name = "my name is Ozuss";
+const std::string name = "my name is abcd";
 std::vector<double>normalised_fit;
 std::vector <double> all_fit_score;
-std::vector <std::string> random;
+std::vector <std::string> r;
 std::vector<std::string> generator(int length,int no_of_string);
-void fitness(std::vector<std::string> &random);
+void fitness(std::vector<std::string> &r);
 void fit_normalization(std::vector<double> &all_fit_score);
 std::pair<int,int> wheel_of_fortune(std::vector<double> &normalised_fit);
 std::string crossover(int parent1,int parent2);
@@ -30,7 +33,7 @@ int main(){
 
     do {
       
-        fitness(random);
+        fitness(r);
         fit_normalization(all_fit_score);
 
         std::string best = elitism();
@@ -51,18 +54,18 @@ int main(){
         
         next_generation.push_back(best);
 
-        random = std::move(next_generation);
+        r = std::move(next_generation);
                
         clear(normalised_fit, all_fit_score);
  
-    } while(std::ranges::find(random, name) == random.end());
+    } while(std::find(r.begin(), r.end(), name) == r.end());
 
     std::cout << "\nSUCCESS! Target string found!\n";
     
     std::cout << "--- Final Population Vector Elements ---\n";
-    for(int i = 0; i < random.size(); i++){
-        if(random[i] == name){
-            std::cout << random[i]<<"\nfinal no "<<i+generation_count << "\n";
+    for(int i = 0; i < r.size(); i++){
+        if(r[i] == name){
+            std::cout << r[i]<<"\nfinal no "<<i+generation_count << "\n";
         }
        
     }
@@ -85,17 +88,17 @@ for(int i=0;i < no_of_string;i++){
         temp = temp + pool[distribution(generator)];
 
     }
-    random.push_back(temp);
+    r.push_back(temp);
     }
     
-    return random;
+    return r;
 }
 
-void fitness(std::vector<std::string> &random){
+void fitness(std::vector<std::string> &r){
     
-    for(int a = 0 ;a<random.size();a++){
+    for(int a = 0 ;a<r.size();a++){
         int fit = 0;
-        std::string temp = random[a];
+        std::string temp = r[a];
         for(int i =0;i<temp.length();i++){
             if(temp[i] == name[i]){
                 fit = fit+1;
@@ -139,8 +142,8 @@ std::pair<int,int> wheel_of_fortune(std::vector<double> &normalised_fit){
 
 std::string crossover(int parent1,int parent2){
     std::string child;
-    const std::string p1 = random[parent1];
-    const std::string p2 = random[parent2];
+    const std::string p1 = r[parent1];
+    const std::string p2 = r[parent2];
     int size = p1.length();
     for(int i=0;i<size/2;i++){
         child = child + p1[i];
@@ -177,8 +180,9 @@ std::string elitism(){
     auto max = std::max_element(all_fit_score.begin(),all_fit_score.end());
     int a = std::distance(all_fit_score.begin(),max);
     std::vector<std::string> elite;
-    std::string best = random[a];
+    std::string best = r[a];
     return best;
 }
+
 
 
